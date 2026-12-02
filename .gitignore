@@ -1,0 +1,4 @@
+node_modules/
+test/cikti/
+.DS_Store
+Thumbs.db

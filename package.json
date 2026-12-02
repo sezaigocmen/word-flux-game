@@ -1,0 +1,15 @@
+{
+  "name": "word-flux-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node araclar/sunucu.mjs 5173",
+    "test": "node test/kural-test.mjs && node test/akis-test.mjs && node test/gosterim-test.mjs && node test/pwa-test.mjs",
+    "screenshots": "node araclar/ekran-goruntusu.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0",
+    "@fontsource/baloo-2": "^5.0.0",
+    "@fontsource/nunito": "^5.0.0"
+  }
+}

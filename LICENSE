@@ -1,0 +1,8 @@
+Copyright (c) 2026 Sezai Göçmen. All rights reserved.
+
+The source code, design, logo, sounds and music of Word Flux are published for viewing
+as part of a portfolio. Copying, modifying or redistributing them is not permitted
+without written permission from the author.
+
+The Turkish word lists in js/kelimeler.js are derived from the Zemberek-NLP dictionary
+and remain under the Apache License 2.0. See NOTICE and LICENSE-zemberek.txt.

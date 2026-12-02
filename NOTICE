@@ -1,0 +1,13 @@
+Word Flux
+Copyright (c) 2026 Sezai Göçmen
+
+This product includes word data derived from Zemberek-NLP
+(https://github.com/ahmetaa/zemberek-nlp), licensed under the Apache License 2.0.
+Changes: five-letter roots were extracted from master-dictionary.dict, interjections and
+reduplications were removed, circumflex letters were simplified, and 239 answer words
+were hand-picked from the frequency list and grouped into 13 categories.
+
+Fonts (Baloo 2, Nunito) are loaded from Google Fonts under the SIL Open Font License 1.1.
+
+Word Flux is an independent recreation inspired by Wordle, created by Josh Wardle and
+now owned by The New York Times. It is not affiliated with or endorsed by them.

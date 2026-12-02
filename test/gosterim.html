@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1442">
+<title>Word Flux · Türkçe kelime oyunu</title>
+<meta name="description" content="Beş harfli Türkçe kelimeyi altı tahminde bul. Günlük kelime ve Maraton modu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/oyun.css">
+</head>
+<body>
+<div id="uygulama">
+
+<section id="karsilama" class="ekran" aria-label="Karşılama">
+  <div id="akis" class="sus" aria-hidden="true"></div>
+  <h1 id="logoKapak" class="logo-kapak"><img src="img/logo.webp" alt="Word Flux" width="780" height="414"></h1>
+  <p class="slogan">Zihnine Meydan Oku!</p>
+  <div class="kartlar">
+    <button id="kartGunluk" class="kart kart-gunluk"></button>
+    <button id="kartMaraton" class="kart kart-maraton"></button>
+  </div>
+  <nav class="alt-menu">
+    <button id="btnNasil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17v.1"/></svg>Nasıl oynanır</button>
+    <button id="btnIst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>İstatistik</button>
+    <button id="btnAyar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</button>
+  </nav>
+</section>
+
+<section id="oyun" class="ekran" aria-label="Oyun" hidden>
+  <div class="sus sus-az" aria-hidden="true"><i style="--x:18px;--y:112px;--s:30px;--c:#2DD4BF;--r:-14deg;--o:.14"></i><i style="--x:calc(100% - 50px);--y:96px;--s:24px;--c:#A855F7;--r:18deg;--o:.2"></i><i style="--x:calc(100% - 82px);--y:4px;--s:18px;--c:#FF8A3D;--r:-8deg;--o:.18"></i></div>
+  <header class="ust">
+    <button id="btnGeri" class="yuvarlak" aria-label="Ana ekrana dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="logo">WORD FLUX</p>
+    <button id="btnIst2" class="yuvarlak" aria-label="İstatistikler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></button>
+  </header>
+  <div class="mod-satiri">
+    <div><p id="modAd" class="mod-ad"></p><p id="modAlt" class="mod-alt"></p></div>
+    <button id="btnIpucu" class="ipucu-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>İpucu</button>
+  </div>
+  <p class="kategori">Kategori · <b id="kategori"></b></p>
+  <div id="tahta" role="grid" aria-label="Tahmin tahtası"></div>
+  <div class="alt">
+    <div id="klavye" aria-label="Klavye"></div>
+    <button id="btnTahmin" class="ana-btn" disabled>Tahmin et</button>
+  </div>
+</section>
+
+<section id="istatistik" class="ekran sayfa" aria-label="İstatistik" hidden></section>
+<section id="ayarlar" class="ekran sayfa" aria-label="Ayarlar" hidden></section>
+
+<div id="perde" hidden></div>
+<div id="pencere" hidden></div>
+<div id="bildirim" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+<div id="gosterim" style="position:fixed;z-index:60;left:50%;bottom:8px;transform:translateX(-50%);max-width:420px;width:calc(100% - 16px);background:rgba(10,6,28,.92);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font:800 12px Nunito,sans-serif">
+<span style="width:100%;text-align:center;color:#9EF0E1;letter-spacing:.5px">GÖSTERİM · bir ana dokun</span>
+</div>
+<script type="module">
+const S = [['Geçersiz kelime','gecersiz'],['İpucu','ipucu'],['Günlük kazanma','kazan'],['Kaybetme','kaybet'],['Maraton seri 3','seri3'],['Seri 5 · alev büyür','seri5'],['Yeni rekor','rekor'],['Maraton bitti','bitti'],['Karşılama ve müzik','ana']];
+const p = document.getElementById('gosterim');
+for (const [ad, id] of S) { const b = document.createElement('button'); b.textContent = ad; b.style.cssText = 'min-height:36px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.14);color:#F4F2FF;font:inherit'; b.onclick = () => { const W = window.WF; if (!W) return; if (id === 'ana') { document.querySelector('[data-is="kapat"]')?.click(); document.getElementById('btnGeri').click(); } else W.senaryo(id); }; p.append(b); }
+</script>
+</body>
+</html>
+
+</html>
+
+</html>
+
+</html>
