@@ -12,9 +12,15 @@ esit(buyut('iğne ılık'), 'İĞNE ILIK', 'Türkçe büyük harf');
 esit(klavyeDurumu([{ kelime: 'KALEM', sonuc: ['var','yok','yok','yok','yok'] }, { kelime: 'KEDİM', sonuc: ['dogru','yok','yok','yok','yok'] }]).K, 'dogru', 'klavye önceliği');
 esit(new Set(karistir(239, 1)).size, 239, 'karıştırma tam permütasyon');
 esit(gununKelimesi(CEVAPLAR, new Date(2026, 11, 2)), gununKelimesi(CEVAPLAR, new Date(2026, 11, 2, 23, 59)), 'aynı gün aynı kelime');
-const yil = new Set([...Array(239).keys()].map(i => gununKelimesi(CEVAPLAR, new Date(2026, 11, 1 + i))[0]));
-esit(yil.size, 239, '239 gün boyunca tekrar yok');
+const yil = new Set([...Array(CEVAPLAR.length).keys()].map(i => gununKelimesi(CEVAPLAR, new Date(2026, 11, 1 + i))[0]));
+esit(yil.size, CEVAPLAR.length, `${CEVAPLAR.length} gün boyunca tekrar yok`);
 esit(CEVAPLAR.every(([w]) => [...w].length === 5 && TAHMINLER.has(w)), true, 'her cevap 5 harfli ve sözlükte');
 esit([...TAHMINLER].every(w => [...w].length === 5 && /^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]+$/.test(w)), true, 'tahmin listesi yalnız Türkçe harf');
 esit(new Set(CEVAPLAR.map(c => c[0])).size, CEVAPLAR.length, 'cevaplarda tekrar yok');
+// Kategori kuralları (02.12.2026): cevap kategori adında geçmez, her grupta en az 5 kelime var.
+esit(CEVAPLAR.filter(([w, k]) => buyut(k).includes(w)).map(c => c[0]), [], 'hiçbir cevap kendi kategorisinin adında geçmiyor');
+const gruplar = {}; CEVAPLAR.forEach(([, k]) => gruplar[k] = (gruplar[k] || 0) + 1);
+esit(Object.entries(gruplar).filter(([, n]) => n < 5).map(g => g[0]), [], 'her kategoride en az 5 cevap var');
+esit(['İNSAN', 'ŞEHİR', 'DUYGU', 'ZAMAN', 'NESİL', 'CAZİP', 'KADIN', 'ERKEK'].filter(w => CEVAPLAR.some(c => c[0] === w)), [], 'elenen kelimeler cevaplarda yok');
+esit(['İZMİR', 'ADANA', 'SİİRT'].every(w => TAHMINLER.has(w)), true, 'eklenen il adları tahmin olarak kabul ediliyor');
 console.log(`kural testi: ${ok}/${ok + hata} ✓`); process.exit(hata ? 1 : 0);

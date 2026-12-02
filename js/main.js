@@ -64,6 +64,7 @@ function maratonHazirla(yeni = false) {
   const m = k.maraton;
   if (yeni || !m.oyun || m.oyun.bitti) {
     const gunun = gununKelimesi(CEVAPLAR)[0];
+    if (!m.torba?.length || m.torbaN !== CEVAPLAR.length) { m.torbaN = CEVAPLAR.length; m.torba = null; }
     if (!m.torba?.length) m.torba = karistir(CEVAPLAR.length, Date.now() % 4294967296).filter(i => CEVAPLAR[i][0] !== gunun);
     let c = CEVAPLAR[m.torba.pop()];
     if (c[0] === gunun) c = CEVAPLAR[m.torba.pop() ?? 0];
@@ -328,7 +329,7 @@ const ADIMLAR = [
 ];
 function ilkOyunBaslat() {
   pencereKapat(); mod = 'ilk';
-  oyun = { kelime: 'KAHVE', kategori: 'Yiyecek', satirlar: [], yazilan: 'KALEM', bitti: false, kazandi: false, ipucu: null };
+  oyun = { kelime: 'KAHVE', kategori: 'Sofrada bir yiyecek ya da içecek', satirlar: [], yazilan: 'KALEM', bitti: false, kazandi: false, ipucu: null };
   ekran('oyun'); tahtaKur(); ciz(); rehberAdim(0);
 }
 function rehberAdim(n) {
@@ -387,7 +388,7 @@ function ayarlarCiz() {
     <section class="blok ince">${surgu('muzik', 'Müzik', 'Ana ekranda çalan hafif müzik.', a.muzik, a.muzikKapali)}${surgu('efekt', 'Efektler', 'Doğru harf, kazanma ve kaybetme sesleri.', a.efekt, a.efektKapali)}</section>
     <section class="blok ince">${anahtar('titresim', 'Titreşim', 'Tahmin, kazanma ve kaybetmede kısa titreşim.', a.titresim)}${anahtar('azHareket', 'Hareketleri azalt', 'Kare çevirme, sallanma ve konfeti kapanır. Telefonun ayarı açıksa kendiliğinden açılır.', az)}${anahtar('kontrast', 'Yüksek kontrast', 'Yeşil yerine turuncu, sarı yerine mavi. İşaretler aynı kalır.', a.kontrast)}</section>
     <section class="blok ince"><button class="tehlike" data-is="sifirla">İstatistiği sıfırla</button></section>
-    <p class="not kucuk-not">Word Flux · Sürüm 1.0</p>`;
+    <p class="not kucuk-not">Word Flux · Sürüm 1.1</p>`;
   ekran('ayarlar');
 }
 $('#ayarlar').addEventListener('click', e => {
@@ -539,7 +540,7 @@ setInterval(() => { if (!$('#karsilama').hidden) karsilamaCiz(); }, 30000);
 function senaryo(ad) {
   pencereKapat(); if (rehber) rehberBitir(false);
   const kur = (m, hedef, satirlar, yazilan) => {
-    mod = m; oyun = { kelime: hedef, kategori: 'Doğa', satirlar: satirlar.map(w => ({ kelime: w, sonuc: degerlendir(w, hedef) })), yazilan, bitti: false, kazandi: false, ipucu: null };
+    mod = m; oyun = { kelime: hedef, kategori: 'Su ve kıyıyla ilgili', satirlar: satirlar.map(w => ({ kelime: w, sonuc: degerlendir(w, hedef) })), yazilan, bitti: false, kazandi: false, ipucu: null };
     ekran('oyun'); tahtaKur(); ciz();
   };
   const M = k.maraton;
