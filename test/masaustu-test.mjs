@@ -4,7 +4,7 @@ const srv = sunucu(5320), b = await tarayici(), hatalar = [];
 let ok = 0, no = 0; const bak = (k, ad) => { if (k) ok++; else { no++; console.log('✗', ad); } };
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 const s = await b.sayfa(1440, 900, 1); s.on('pageerror', e => hatalar.push(e.message));
-await s.goto('http://localhost:5320/'); await s.evaluate(() => localStorage.clear()); await s.reload(); await bekle(1200);
+await s.goto('http://localhost:5320/'); await s.evaluate(() => localStorage.clear()); await s.reload(); await s.waitForFunction(() => !document.getElementById('acilis'), { timeout: 5000 }); await bekle(1200);
 const o = await s.evaluate(() => { const u = document.getElementById('uygulama'), c = document.getElementById('cihaz').getBoundingClientRect(), r = u.getBoundingClientRect();
   return { k: r.width / u.offsetWidth, oran: r.height / r.width, cx: c.left + c.width / 2, cy: c.top + c.height / 2, sigar: c.top >= 0 && c.bottom <= innerHeight, rad: getComputedStyle(document.getElementById('cihaz')).borderRadius }; });
 bak(o.k > .5 && o.k < 1.01, 'ekran ölçekleniyor: ' + o.k.toFixed(3));
@@ -30,7 +30,7 @@ bak(await s.evaluate(() => WF.durum().oyun.yazilan) === 'KAH', 'klavye girişi �
 await s.click('.tus[data-h="V"]');
 bak(await s.evaluate(() => WF.durum().oyun.yazilan) === 'KAHV', 'ekran klavyesine dokunma ölçekli ekranda çalışıyor');
 const t = await b.sayfa(390, 844, 2); t.on('pageerror', e => hatalar.push(e.message));
-await t.goto('http://localhost:5320/'); await bekle(800);
+await t.goto('http://localhost:5320/'); await t.waitForFunction(() => !document.getElementById('acilis'), { timeout: 5000 }); await bekle(800);
 const d = await t.evaluate(() => { const u = document.getElementById('uygulama'), r = u.getBoundingClientRect(); return { tr: u.style.transform, w: r.width, h: r.height, rad: getComputedStyle(u).borderRadius, gol: getComputedStyle(document.getElementById('cihaz')).boxShadow }; });
 bak(!d.tr && d.w === 390 && d.h === 844 && d.rad === '0px' && d.gol === 'none', 'telefonda çerçeve yok, kenardan kenara');
 await t.screenshot({ path: 'test/cikti/m3-telefon.png' });

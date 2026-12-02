@@ -387,7 +387,7 @@ function ayarlarCiz() {
     <section class="blok ince">${surgu('muzik', 'Müzik', 'Ana ekranda çalan hafif müzik.', a.muzik, a.muzikKapali)}${surgu('efekt', 'Efektler', 'Doğru harf, kazanma ve kaybetme sesleri.', a.efekt, a.efektKapali)}</section>
     <section class="blok ince">${anahtar('titresim', 'Titreşim', 'Tahmin, kazanma ve kaybetmede kısa titreşim.', a.titresim)}${anahtar('azHareket', 'Hareketleri azalt', 'Kare çevirme, sallanma ve konfeti kapanır. Telefonun ayarı açıksa kendiliğinden açılır.', az)}${anahtar('kontrast', 'Yüksek kontrast', 'Yeşil yerine turuncu, sarı yerine mavi. İşaretler aynı kalır.', a.kontrast)}</section>
     <section class="blok ince"><button class="tehlike" data-is="sifirla">İstatistiği sıfırla</button></section>
-    <p class="not kucuk-not">Wordle'dan (Josh Wardle, The New York Times) esinlenen bir tasarım ve kod çalışması.<br>Kelime listesi Zemberek-NLP sözlüğünden, Apache 2.0 lisansıyla.<br>Sürüm 1.0</p>`;
+    <p class="not kucuk-not">Word Flux · Sürüm 1.0</p>`;
   ekran('ayarlar');
 }
 $('#ayarlar').addEventListener('click', e => {
@@ -462,6 +462,25 @@ function akisBaslat() {
   akisZaman = setInterval(akisKare, 650);
 }
 
+/* ---------- Açılış ekranı ---------- */
+// Büyük logo ve yükleme çubuğu. Yazı tipleri ve logo hazır olunca (en az 1,5 sn, en çok 3 sn) karşılamaya giriş animasyonuyla geçer.
+async function acilis() {
+  const el = $('#acilis'); if (!el) return;
+  const bar = el.querySelector('.yukleme i'), pb = el.querySelector('.yukleme'), bas = performance.now();
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  const az = $('#uygulama').classList.contains('az-hareket');
+  let y = 0; const sayac = setInterval(() => { y = Math.min(92, y + (92 - y) * .16); bar.style.width = y + '%'; pb.setAttribute('aria-valuenow', Math.round(y)); }, 110);
+  const logo = el.querySelector('img');
+  const hazir = Promise.all([document.fonts ? document.fonts.ready : 0, logo.complete ? 0 : new Promise(r => { logo.onload = logo.onerror = r; })]);
+  await Promise.race([hazir, bekle(3000)]);
+  await bekle(Math.max(0, (az ? 600 : 1500) - (performance.now() - bas)));
+  clearInterval(sayac); bar.style.width = '100%'; pb.setAttribute('aria-valuenow', 100);
+  await bekle(az ? 0 : 260);
+  $('#karsilama').classList.add('giris'); el.classList.add('cik');
+  await bekle(az ? 0 : 460); el.remove();
+  setTimeout(() => $('#karsilama').classList.remove('giris'), 1400);
+}
+
 /* ---------- Geri bildirim ---------- */
 let bZaman;
 function bildirim(b, a, uyari = true) {
@@ -514,6 +533,7 @@ document.addEventListener('keydown', ilkDokunus, { once: true });
 klavyeKur();
 ayarUygula();
 ekran('karsilama');
+acilis();
 setInterval(() => { if (!$('#karsilama').hidden) karsilamaCiz(); }, 30000);
 // Test ve gösterim kancası: senaryolar gerçek akışı (gonder) kullanır.
 function senaryo(ad) {

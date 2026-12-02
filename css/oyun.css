@@ -203,6 +203,25 @@ p, h1, h2 { margin: 0; }
 #akis i { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); border-radius: 24%; background: var(--c); display: flex; align-items: center; justify-content: center; font: 800 calc(var(--s) * .52) var(--baslik); font-style: normal; color: rgba(255,255,255,.9); opacity: 0; will-change: transform, opacity; }
 #akis i.durgun { opacity: var(--o); }
 
+/* Açılış ekranı ve karşılamaya giriş */
+.acilis { position: absolute; inset: 0; z-index: 40; background: var(--zemin); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding-bottom: 6cqh; }
+.acilis-logo { width: min(320px, 80cqw); height: auto; filter: drop-shadow(0 14px 30px rgba(0,0,0,.5)); animation: acilisLogo .8s cubic-bezier(.2,1.25,.4,1) both, nefes 2.6s ease-in-out .8s infinite; }
+.yukleme { width: 180px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; animation: belir .4s ease .35s both; }
+.yukleme i { display: block; width: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #FF5C93, #FF9E70, #22D696); transition: width .25s ease; }
+.acilis-alt { font-weight: 800; font-size: 16px; background: linear-gradient(90deg, #7EE8B8, #C9A6F0); -webkit-background-clip: text; background-clip: text; color: transparent; animation: belir .5s ease .5s both; }
+.acilis.cik { animation: acilisCik .46s ease forwards; pointer-events: none; }
+#karsilama.giris .logo-kapak { animation: girisLogo .7s cubic-bezier(.2,1.2,.4,1) both; }
+#karsilama.giris .slogan { animation: yukari .5s ease .2s both; }
+#karsilama.giris .kart { animation: yukari .55s cubic-bezier(.2,1.1,.4,1) both; }
+#karsilama.giris .kart:first-child { animation-delay: .3s; } #karsilama.giris .kart:last-child { animation-delay: .42s; }
+#karsilama.giris .alt-menu { animation: yukari .5s ease .55s both; }
+@keyframes acilisLogo { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes nefes { 50% { transform: scale(1.035); } }
+@keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acilisCik { to { opacity: 0; transform: scale(1.06); } }
+@keyframes girisLogo { from { transform: translateY(18cqh) scale(1.08); } to { transform: none; } }
+@keyframes yukari { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+
 /* Masaüstü: oyun 390 × 844 telefon ekranı olarak çerçevede, pencereye sığacak şekilde ölçeklenir (js: sigdir).
    760 px ve altında çerçeve yok, oyun kenardan kenara. */
 @media (min-width: 761px) {

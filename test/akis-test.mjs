@@ -10,8 +10,11 @@ const hatalar = []; s.on('pageerror', e => hatalar.push(e.message));
 let ok = 0, no = 0; const bak = (k, ad) => { if (k) ok++; else { no++; console.log('✗', ad); } };
 const foto = ad => s.screenshot({ path: `test/cikti/${ad}.png` });
 fs.mkdirSync('test/cikti', { recursive: true });
-await s.goto('http://localhost:5299/'); await s.evaluate(() => localStorage.clear()); await s.reload(); await new Promise(r => setTimeout(r, 800));
+await s.goto('http://localhost:5299/');
+bak(await s.$eval('#acilis', e => !!e.querySelector('img') && !!e.querySelector('[role=progressbar]')), 'açılışta logo ve yükleme çubuğu');
+await s.evaluate(() => localStorage.clear()); await s.reload(); await s.waitForFunction(() => !document.getElementById('acilis'), { timeout: 5000 }); await new Promise(r => setTimeout(r, 800));
 await foto('01-karsilama');
+bak(await s.$('#acilis') === null && await s.$eval('#karsilama', e => e.classList.contains('giris')), 'açılış ekranı kapandı, karşılama girişi oynuyor');
 bak(await s.$eval('#karsilama', e => !e.hidden), 'karşılama açık');
 // İlk oyun rehberi
 await s.click('#kartGunluk'); await new Promise(r => setTimeout(r, 300));
@@ -54,7 +57,7 @@ bak(k.ist.oynanan === 1 && k.ist.kazanilan === 1 && k.ist.seri === 1 && k.ist.da
 await s.click('[data-is="kapat"]'); await new Promise(r => setTimeout(r, 200));
 bak(await s.$eval('#kartGunluk', e => e.classList.contains('cozuldu')), 'karşılamada günlük çözüldü');
 await foto('05-karsilama-cozuldu');
-await s.reload(); await new Promise(r => setTimeout(r, 600));
+await s.reload(); await s.waitForFunction(() => !document.getElementById('acilis'), { timeout: 5000 }); await new Promise(r => setTimeout(r, 600));
 bak(await s.$eval('#kartGunluk', e => e.textContent.includes('ÇÖZDÜN')), 'yeniden açınca kayıt duruyor');
 await s.click('#kartMaraton'); await new Promise(r => setTimeout(r, 300));
 let mh = await s.evaluate(() => WF.durum().oyun.kelime); await yaz(mh); await s.click('#btnTahmin'); await new Promise(r => setTimeout(r, 2600));

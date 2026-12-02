@@ -4,7 +4,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }
 const srv = http.createServer((q, r) => { let u = decodeURI(q.url.split('?')[0]); const f = u === '/' ? path.resolve('test/gosterim.html') : path.join(path.resolve('.'), u); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': T[path.extname(f)] || 'text/plain' }); r.end(d); }); }).listen(5301);
 const b = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 const s = await b.newPage(); await s.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 }); const h = []; s.on('pageerror', e => h.push(e.message));
-await s.goto('http://localhost:5301/'); await new Promise(r => setTimeout(r, 600));
+await s.goto('http://localhost:5301/'); await s.waitForFunction(() => !document.getElementById('acilis'), { timeout: 5000 }); await new Promise(r => setTimeout(r, 600));
 const tikla = async t => { const [x] = await s.$$(`xpath/.//button[normalize-space()='${t}']`); await x.click(); await new Promise(r => setTimeout(r, 2900)); };
 await tikla('Seri 5 · alev büyür'); console.log('seri5:', await s.$eval('#pencere', e => e.textContent.includes('Alev büyüdü')));
 await s.screenshot({ path: '/tmp/seri5.png' });
