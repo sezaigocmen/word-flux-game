@@ -10,8 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/oyun.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Word Flux">
 </head>
 <body>
+<main id="sahne" class="sahne"><div id="cihaz" class="cihaz">
 <div id="uygulama">
 
 <section id="karsilama" class="ekran" aria-label="Karşılama">
@@ -55,6 +64,8 @@
 <div id="pencere" hidden></div>
 <div id="bildirim" role="status" aria-live="polite"></div>
 </div>
+</div>
+</main>
 <script type="module" src="js/main.js"></script>
 <div id="gosterim" style="position:fixed;z-index:60;left:50%;bottom:8px;transform:translateX(-50%);max-width:420px;width:calc(100% - 16px);background:rgba(10,6,28,.92);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font:800 12px Nunito,sans-serif">
 <span style="width:100%;text-align:center;color:#9EF0E1;letter-spacing:.5px">GÖSTERİM · bir ana dokun</span>
@@ -65,6 +76,8 @@ const p = document.getElementById('gosterim');
 for (const [ad, id] of S) { const b = document.createElement('button'); b.textContent = ad; b.style.cssText = 'min-height:36px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.14);color:#F4F2FF;font:inherit'; b.onclick = () => { const W = window.WF; if (!W) return; if (id === 'ana') { document.querySelector('[data-is="kapat"]')?.click(); document.getElementById('btnGeri').click(); } else W.senaryo(id); }; p.append(b); }
 </script>
 </body>
+</html>
+
 </html>
 
 </html>

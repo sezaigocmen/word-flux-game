@@ -5,6 +5,16 @@ import { yukle, kaydet, gunlukBitti, guncelSeri } from './kayit.js';
 import { SES, sesAyarla, sesAc, muzikAyarla, muzikBaslat, muzikDurdur } from './ses.js';
 
 const $ = s => document.querySelector(s);
+// Masaüstünde ekran ölçeklenir. getBoundingClientRect ölçekli değer verir, konum hesapları bununla bölünür.
+const olcek = () => { const u = $('#uygulama'); return u.getBoundingClientRect().width / u.offsetWidth || 1; };
+function sigdir() {
+  const u = $('#uygulama'), c = $('#cihaz');
+  if (innerWidth <= 760) { u.style.transform = ''; c.style.width = c.style.height = ''; return; }
+  const p = 10, m = 28, k = Math.min((innerWidth - 2 * (m + p)) / 390, (innerHeight - 2 * (m + p)) / 844);
+  u.style.transform = `scale(${k})`; c.style.width = (390 * k + 2 * p) + 'px'; c.style.height = (844 * k + 2 * p) + 'px';
+}
+addEventListener('resize', () => { sigdir(); if (rehber) rehberAdim(rehber.adim); });
+sigdir();
 const k = yukle();
 const HAK = 6, UZ = 5;
 const IKON = {
@@ -324,7 +334,7 @@ function ilkOyunBaslat() {
 function rehberAdim(n) {
   rehber = { adim: n };
   if (n > 4) return rehberBitir(false);
-  const app = $('#uygulama').getBoundingClientRect(), satir = $('#tahta').children[0], btn = $('#btnTahmin');
+  const app = $('#uygulama').getBoundingClientRect(), satir = $('#tahta').children[0], btn = $('#btnTahmin'), k_ = olcek();
   $('#perde').hidden = false; $('#perde').classList.add('rehber');
   satir.classList.add('ustte'); btn.classList.toggle('ustte', n === 0);
   let kutu = $('#rehberKutu');
@@ -335,16 +345,16 @@ function rehberAdim(n) {
   kareler.forEach(c => c.classList.remove('odak', 'soluk'));
   if (n === 0) {
     kutu.innerHTML = `<p class="r-adim">İLK OYUN</p><p class="r-baslik">İlk tahminin hazır</p><p class="r-metin">Tahmin et düğmesine dokun ve karelerin ne anlattığını gör.</p><i class="r-ok asagi"></i>`;
-    kutu.style.top = 'auto'; kutu.style.bottom = (app.bottom - btn.getBoundingClientRect().top + 14) + 'px';
+    kutu.style.top = 'auto'; kutu.style.bottom = ((app.bottom - btn.getBoundingClientRect().top) / k_ + 14) + 'px';
     kutu.querySelector('.r-ok').style.left = 'calc(50% - 8px)';
   } else {
     const [adim, baslik, metin, dugme, odak] = ADIMLAR[n];
     if (odak >= 0) kareler.forEach((c, i) => c.classList.add(i === odak ? 'odak' : 'soluk'));
     kutu.innerHTML = `<i class="r-ok"></i><p class="r-adim">${adim}</p><p class="r-baslik">${baslik}</p><p class="r-metin">${metin}</p>
       <div class="r-alt"><div class="r-nokta" aria-hidden="true">${[1, 2, 3, 4].map(i => `<span class="${i === n ? 'on' : ''}"></span>`).join('')}</div><button class="ana-btn" data-is="rehber-ileri">${dugme}</button></div>`;
-    kutu.style.bottom = 'auto'; kutu.style.top = (satir.getBoundingClientRect().bottom - app.top + 18) + 'px';
+    kutu.style.bottom = 'auto'; kutu.style.top = ((satir.getBoundingClientRect().bottom - app.top) / k_ + 18) + 'px';
     const hedef = odak >= 0 ? kareler[odak].getBoundingClientRect() : satir.getBoundingClientRect();
-    kutu.querySelector('.r-ok').style.left = (hedef.left + hedef.width / 2 - kutu.getBoundingClientRect().left - 8) + 'px';
+    kutu.querySelector('.r-ok').style.left = ((hedef.left + hedef.width / 2 - kutu.getBoundingClientRect().left) / k_ - 8) + 'px';
     kutu.querySelector('button').focus();
   }
 }
@@ -415,7 +425,7 @@ function akisKare() {
   const kap = $('#akis'), K = $('#karsilama'); if (!kap || K.hidden) return;
   if (kap.childElementCount > 16) return;
   const g = K.clientWidth, y = K.clientHeight, cizgi = y / 2, L = $('#logoKapak').getBoundingClientRect(), A = K.getBoundingClientRect();
-  const lx = L.left - A.left + L.width / 2, ly = L.top - A.top + L.height / 2;
+  const k_ = olcek(), lx = (L.left - A.left + L.width / 2) / k_, ly = (L.top - A.top + L.height / 2) / k_;
   const s = 16 + Math.random() * 26, o = .12 + Math.random() * .16, r0 = Math.random() * 60 - 30, r1 = r0 + (Math.random() * 120 - 60);
   let x0, y0, x1, y1;
   if (Math.random() < .6) { // logodan dışarı

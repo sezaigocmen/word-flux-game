@@ -1,6 +1,6 @@
 // Word Flux · internetsiz çalışma. Önce ağ, ağ yoksa önbellek. Oyun dosyaları ilk açılışta önbelleğe alınır.
 // Yeni sürüm yayınlanınca SURUM değişir, eski önbellek silinir.
-const SURUM = 'wf-1.0.0';
+const SURUM = 'wf-1.0.1';
 const DOSYALAR = ['./', 'index.html', 'css/oyun.css', 'js/main.js', 'js/kural.js', 'js/kayit.js', 'js/kelimeler.js', 'js/ses.js',
   'img/logo.webp', 'manifest.webmanifest', 'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/apple-touch-icon.png', 'ikon/favicon-32.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting())));
